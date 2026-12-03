@@ -1,0 +1,4 @@
+numpy>=1.24
+scikit-learn>=1.3   # only for the bundled 8x8 digits dataset
+pyserial>=3.5       # hardware backend
+pytest>=7           # tests
