@@ -1,6 +1,4 @@
 __pycache__/
 out/
 *.onnx
-out_local/*.pt
-out_local*/*.pt
 out_local*/onnx/

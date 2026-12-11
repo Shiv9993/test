@@ -18,11 +18,11 @@ The w1.0 (2.29M) and w0.5 (0.69M) models were profiled for compute but not train
 
 ## Does the maleCNS circuit help? Not shown yet
 
-- **Gate response:** the gate opens more during real threats than during normal flight, 0.23 vs 0.10 in v2. So the escape path is used.
-- **Giant Fiber activity:** it barely separates threat from no threat (0.134 vs 0.123).
-- **Shuffled control:** keeping the same edges and weights but reassigning their targets at random scored 0.77, against 0.67 for the real wiring. That run also got one more DAgger round, so the comparison is confounded.
+- **Gate response:** the gate opens more during threats than during normal flight (0.23 vs 0.10). The gate is supervised through the GRU, though, and the shuffled model shows the same pattern (0.15 vs 0.10). So this does not show that the circuit is used.
+- **Giant Fiber activity:** it does not separate threat from no threat (0.134 vs 0.123).
+- **Success rates:** real wiring scored 0.76 (v1, without threat weighting) and shuffled wiring scored 0.77, so **no difference is shown**. The v2 real-wiring run (0.67) got one DAgger round fewer, so it is not comparable.
 
-**Honest verdict:** the real wiring is built in and trains end to end, but in this rough setup there is no evidence it beats random wiring.
+**Verdict:** the real wiring is built in and trainable, but no benefit is shown in this rough setup.
 
 **Next steps to make it count:**
 1. Run multiple seeds of each.
@@ -36,7 +36,7 @@ ToF-only (0.70) was statistically tied with camera + ToF (0.67) for obstacle avo
 
 ## Compute (measured: params, MACs, ONNX sizes, x86 single-thread latency)
 
-| Variant | MACs/step (dense connectome) | MACs/step (sparse connectome) | x86 1-thread fp32 | int8 |
+| Variant | MACs/step (dense connectome) | MACs/step (sparse connectome) | x86 1-thread fp32 (two runs) | int8 |
 |---|---|---|---|---|
 | w1.0 | 5.23M | 3.01M | 0.84–1.45 ms | 0.63–0.97 ms |
 | w0.5 | 3.12M | 0.89M | 0.60–1.00 ms | 0.52–0.80 ms |
@@ -44,8 +44,10 @@ ToF-only (0.70) was statistically tied with camera + ToF (0.67) for obstacle avo
 | w0.125 | 2.42M | 0.20M | 0.50–0.84 ms | 0.47–0.80 ms |
 | w0.25 ToF-only | 2.44M | 0.22M | 0.47–0.77 ms | 0.40–0.66 ms |
 
-The ranges come from two runs, one on an idle container and one on a busy one.
-
-- **Control budget:** 66 ms per step at 15 Hz. Every variant has a large margin, more than 10× on every candidate board.
+- **Control budget:** 66 ms per step at 15 Hz. Worst-case margins, taking the low end of each board's assumed throughput:
+  - **Width ≤0.25:** more than 10× on all four boards (STM32H743, ESP32-S3, Pi Zero 2 W, Radxa Zero 3W).
+  - **Width 0.5:** about 3.7× on the ESP32-S3; fine on the Linux boards.
+  - **Width 1.0:** about 6× on the Pi Zero 2 W, about 1.1× on the ESP32-S3, and it does not fit the H743's 2 MB flash at int8.
 - **Dense connectome cost:** at small widths, the dense 866×866 connectome product is most of the MACs, about 2.25M. A microcontroller port must use the sparse edge list (9,556 edges, about 29k MACs per step).
 - **Board latency:** the per-board numbers in `out_local/profile.json` are estimates from assumed throughput, not measurements.
+- **Reasoning heads:** these are rough label decoders, not language. Their accuracy is unmeasured, and the trace sometimes contradicts itself (for example "clear" while the nearest obstacle is 0.6 m away).
