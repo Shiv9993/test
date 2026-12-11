@@ -417,6 +417,8 @@ class HybridNet(nn.Module):
         goal_cmd = torch.tanh(self.h_act(h))
         gf = dn[:, self.conn.gf_idx].mean(1, keepdim=True)
         gate = torch.sigmoid(self.h_gate(h) + self.gf_w * gf)
+        if getattr(self, "disable_escape", False):   # ablation: connectome escape path switched off
+            gate = torch.zeros_like(gate)
         act = gate * esc + (1 - gate) * goal_cmd
         out = dict(act=act, gate=gate[:, 0], intent=self.h_int(h), situ=self.h_sit(h), obst=self.h_obs(h),
                    esc=esc, goal_cmd=goal_cmd, dn=dn)
@@ -531,15 +533,19 @@ def train_epochs(model, ds, device, steps, lr=2e-3, seq=24, burn=6, bs=128, seed
             out, h, r = model(b["cam"][t], b["camp"][t], b["tof"][t], b["tofp"][t], b["goal"][t], b["pact"][t], h, r)
             if t < burn: continue
             m = b["valid"][t]; den = m.sum() + 1
-            la = (((out["act"] - b["act"][t]) ** 2).sum(1) * m).sum() / den
+            # threat moments are rare (~2% of steps): upweight them, and train the connectome
+            # escape readout directly on the expert's dodge (a supervised "reflex")
+            wt = m * (1 + 9 * b["esc"][t]); den_w = wt.sum() + 1
+            la = (((out["act"] - b["act"][t]) ** 2).sum(1) * wt).sum() / den_w
+            le = (((out["esc"] - b["act"][t]) ** 2).sum(1) * m * b["esc"][t]).sum() / (m * b["esc"][t]).sum().clamp(min=1)
             li = (F.cross_entropy(out["intent"], b["intent"][t], reduction="none") * m).sum() / den
             ls = (F.binary_cross_entropy_with_logits(out["situ"], b["situ"][t], reduction="none").sum(1) * m).sum() / den
             lo = (((out["obst"] - b["obst"][t]) ** 2).sum(1) * m).sum() / den
             lw = (((out["wm"] - b["tof_next"][t].flatten(1) / 4.0) ** 2).mean(1) * m).sum() / den
-            lg = (F.binary_cross_entropy(out["gate"].clamp(1e-4, 1 - 1e-4), b["esc"][t], reduction="none") * m).sum() / den
-            l = 4 * la + 0.5 * li + 0.3 * ls + 0.5 * lo + 2 * lw + 0.3 * lg
+            lg = (F.binary_cross_entropy(out["gate"].clamp(1e-4, 1 - 1e-4), b["esc"][t], reduction="none") * wt).sum() / den_w
+            l = 4 * la + 0.5 * li + 0.3 * ls + 0.5 * lo + 2 * lw + 1.0 * lg + 1.0 * le
             loss = loss + l
-            for k_, v_ in [("act", la), ("intent", li), ("situ", ls), ("obst", lo), ("wm", lw), ("gate", lg)]:
+            for k_, v_ in [("act", la), ("intent", li), ("situ", ls), ("obst", lo), ("wm", lw), ("gate", lg), ("esc", le)]:
                 tot[k_] = tot.get(k_, 0) + float(v_.detach()) / (seq - burn)
         opt.zero_grad(); (loss / (seq - burn)).backward()
         nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step(); sched.step()

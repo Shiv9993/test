@@ -354,7 +354,7 @@ def looming_features(cam, cam_prev, tof, tof_prev, use_cam, use_tof):
         hr = cam_prev[..., :-1] * cam[..., 1:] - cam_prev[..., 1:] * cam[..., :-1]
         hr = F.pad(hr, (0, 1))
         for ch in (d, F.relu(hr), F.relu(-hr)):
-            p = F.adaptive_avg_pool2d(ch[:, None], (4, 8))[:, 0]          # (B,4,8)
+            p = F.avg_pool2d(ch[:, None], (CAM_H // 4, CAM_W // 8))[:, 0]          # (B,4,8)
             feats_l.append(p[..., :4].reshape(B, -1)); feats_r.append(p[..., 4:].reshape(B, -1))
     else:
         z = torch.zeros(B, 16, device=cam.device)
@@ -363,7 +363,7 @@ def looming_features(cam, cam_prev, tof, tof_prev, use_cam, use_tof):
         loom = F.relu(tof_prev - tof) * 4.0                                # approach speed proxy
         prox = F.relu(1 - tof / 1.5)
         for ch in (loom, prox):
-            p = F.adaptive_avg_pool2d(ch[:, None], (4, 8))[:, 0]
+            p = F.avg_pool2d(ch[:, None], (TOF_N // 4, TOF_N // 8))[:, 0]
             feats_l.append(p[..., :4].reshape(B, -1)); feats_r.append(p[..., 4:].reshape(B, -1))
     else:
         z = torch.zeros(B, 16, device=cam.device)
@@ -417,6 +417,8 @@ class HybridNet(nn.Module):
         goal_cmd = torch.tanh(self.h_act(h))
         gf = dn[:, self.conn.gf_idx].mean(1, keepdim=True)
         gate = torch.sigmoid(self.h_gate(h) + self.gf_w * gf)
+        if getattr(self, "disable_escape", False):   # ablation: connectome escape path switched off
+            gate = torch.zeros_like(gate)
         act = gate * esc + (1 - gate) * goal_cmd
         out = dict(act=act, gate=gate[:, 0], intent=self.h_int(h), situ=self.h_sit(h), obst=self.h_obs(h),
                    esc=esc, goal_cmd=goal_cmd, dn=dn)
@@ -531,15 +533,19 @@ def train_epochs(model, ds, device, steps, lr=2e-3, seq=24, burn=6, bs=128, seed
             out, h, r = model(b["cam"][t], b["camp"][t], b["tof"][t], b["tofp"][t], b["goal"][t], b["pact"][t], h, r)
             if t < burn: continue
             m = b["valid"][t]; den = m.sum() + 1
-            la = (((out["act"] - b["act"][t]) ** 2).sum(1) * m).sum() / den
+            # threat moments are rare (~2% of steps): upweight them, and train the connectome
+            # escape readout directly on the expert's dodge (a supervised "reflex")
+            wt = m * (1 + 9 * b["esc"][t]); den_w = wt.sum() + 1
+            la = (((out["act"] - b["act"][t]) ** 2).sum(1) * wt).sum() / den_w
+            le = (((out["esc"] - b["act"][t]) ** 2).sum(1) * m * b["esc"][t]).sum() / (m * b["esc"][t]).sum().clamp(min=1)
             li = (F.cross_entropy(out["intent"], b["intent"][t], reduction="none") * m).sum() / den
             ls = (F.binary_cross_entropy_with_logits(out["situ"], b["situ"][t], reduction="none").sum(1) * m).sum() / den
             lo = (((out["obst"] - b["obst"][t]) ** 2).sum(1) * m).sum() / den
             lw = (((out["wm"] - b["tof_next"][t].flatten(1) / 4.0) ** 2).mean(1) * m).sum() / den
-            lg = (F.binary_cross_entropy(out["gate"].clamp(1e-4, 1 - 1e-4), b["esc"][t], reduction="none") * m).sum() / den
-            l = 4 * la + 0.5 * li + 0.3 * ls + 0.5 * lo + 2 * lw + 0.3 * lg
+            lg = (F.binary_cross_entropy(out["gate"].clamp(1e-4, 1 - 1e-4), b["esc"][t], reduction="none") * wt).sum() / den_w
+            l = 4 * la + 0.5 * li + 0.3 * ls + 0.5 * lo + 2 * lw + 1.0 * lg + 1.0 * le
             loss = loss + l
-            for k_, v_ in [("act", la), ("intent", li), ("situ", ls), ("obst", lo), ("wm", lw), ("gate", lg)]:
+            for k_, v_ in [("act", la), ("intent", li), ("situ", ls), ("obst", lo), ("wm", lw), ("gate", lg), ("esc", le)]:
                 tot[k_] = tot.get(k_, 0) + float(v_.detach()) / (seq - burn)
         opt.zero_grad(); (loss / (seq - burn)).backward()
         nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step(); sched.step()
@@ -586,6 +592,8 @@ def main():
     ap.add_argument("--out", default="/kaggle/working/out")
     ap.add_argument("--budget_min", type=float, default=40)
     ap.add_argument("--connectome", default="connectome_looming.npz")
+    ap.add_argument("--variants", default="", help="comma list to restrict, e.g. w0.25_both,w0.25_tof_only")
+    ap.add_argument("--steps", type=int, default=0); ap.add_argument("--n_env", type=int, default=0)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -609,6 +617,13 @@ def main():
         variants = [("w1.0_both", dict(base, width=1.0)), ("w0.5_both", dict(base, width=0.5)),
                     ("w0.25_both", dict(base, width=0.25)), ("w0.125_both", dict(base, width=0.125)),
                     ("w0.25_tof_only", dict(base, width=0.25, cam=False)), ("w0.25_cam_only", dict(base, width=0.25, tof=False))]
+    if a.variants:
+        keep = a.variants.split(","); variants = [v for v in variants if v[0] in keep]
+    for _, c in variants:
+        if a.steps: c["steps"] = a.steps
+        if a.n_env: c["n_env"] = a.n_env
+    if a.steps: base["steps"] = a.steps
+    if a.n_env: base["n_env"] = a.n_env
     expert_ds = Dataset()
     d, res, _ = rollout(None, base["n_env"], 12345, 1.0, device, noise=0.5, max_steps=MAX_STEPS if not a.smoke else 40)
     expert_ds.add(d); log(f"expert dataset {int(d['valid'].sum()):,} steps")

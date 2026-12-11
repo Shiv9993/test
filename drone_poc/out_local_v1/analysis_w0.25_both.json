@@ -1,0 +1,30 @@
+{
+ "variant": "w0.25_both",
+ "escape_on": {
+  "success": 0.7625,
+  "collision": 0.2375,
+  "gate_threat": 0.08322380483150482,
+  "gate_normal": 0.0392557829618454,
+  "gf_threat": 0.01663658209145069,
+  "gf_normal": 0.01009281538426876,
+  "n_threat_steps": 1061
+ },
+ "escape_off": {
+  "success": 0.79375,
+  "collision": 0.20625
+ },
+ "threat_trace": [
+  "t=  1.7s | sees: clear | nearest obstacle 1.3 m right (-51 deg) | escape-gate 0.02 (GF/DN peak 0.16) | intent: detour right | cmd vx=+1.26 vy=-0.17 yaw=-0.80  [env 30, expert says THREAT]",
+  "t=  1.7s | sees: clear | nearest obstacle 1.3 m right (-72 deg) | escape-gate 0.01 (GF/DN peak 0.18) | intent: detour right | cmd vx=+1.28 vy=-0.19 yaw=-0.89  [env 30, expert says THREAT]",
+  "t=  1.8s | sees: clear | nearest obstacle 1.1 m right (-65 deg) | escape-gate 0.01 (GF/DN peak 0.10) | intent: detour right | cmd vx=+1.21 vy=-0.17 yaw=-0.90  [env 30, expert says THREAT]",
+  "t=  1.9s | sees: clear | nearest obstacle 1.2 m right (-69 deg) | escape-gate 0.01 (GF/DN peak 0.18) | intent: detour right | cmd vx=+1.37 vy=-0.13 yaw=-0.77  [env 30, expert says THREAT]",
+  "t=  1.9s | sees: clear | nearest obstacle 1.2 m right (-77 deg) | escape-gate 0.01 (GF/DN peak 0.18) | intent: detour right | cmd vx=+1.41 vy=-0.12 yaw=-0.70  [env 30, expert says THREAT]",
+  "t=  2.0s | sees: obstacle left, goal in view | nearest obstacle 0.9 m left (+65 deg) | escape-gate 0.03 (GF/DN peak 0.25) | intent: cruise to goal | cmd vx=+1.44 vy=+0.07 yaw=+0.44  [env 4, expert says THREAT]",
+  "t=  2.1s | sees: obstacle left, goal in view | nearest obstacle 0.8 m left (+67 deg) | escape-gate 0.02 (GF/DN peak 0.25) | intent: cruise to goal | cmd vx=+1.38 vy=+0.06 yaw=+0.41  [env 4, expert says THREAT]",
+  "t=  2.1s | sees: obstacle left, goal in view | nearest obstacle 0.8 m left (+72 deg) | escape-gate 0.02 (GF/DN peak 0.25) | intent: cruise to goal | cmd vx=+1.40 vy=+0.05 yaw=+0.36  [env 4, expert says THREAT]",
+  "t=  2.2s | sees: clear | nearest obstacle 1.1 m ahead (+14 deg) | escape-gate 0.01 (GF/DN peak 0.11) | intent: cruise to goal | cmd vx=+1.54 vy=-0.03 yaw=-0.03  [env 0, expert says THREAT]",
+  "t=  2.3s | sees: clear | nearest obstacle 1.1 m ahead (+9 deg) | escape-gate 0.01 (GF/DN peak 0.10) | intent: cruise to goal | cmd vx=+1.56 vy=-0.02 yaw=-0.07  [env 0, expert says THREAT]",
+  "t=  2.3s | sees: clear | nearest obstacle 1.0 m ahead (-9 deg) | escape-gate 0.02 (GF/DN peak 0.12) | intent: cruise to goal | cmd vx=+1.55 vy=-0.10 yaw=-0.22  [env 0, expert says THREAT]",
+  "t=  2.4s | sees: obstacle left, goal in view | nearest obstacle 0.8 m left (+86 deg) | escape-gate 0.02 (GF/DN peak 0.22) | intent: cruise to goal | cmd vx=+1.42 vy=+0.03 yaw=+0.21  [env 4, expert says THREAT]"
+ ]
+}
