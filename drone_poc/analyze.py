@@ -41,7 +41,7 @@ def run(model, n, seed, collect):
     return res, lines
 
 
-m = HybridNet(cdata, width, cam, tof); m.load_state_dict(torch.load(os.path.join(out_dir, f"{name}.pt"), map_location="cpu")); m.eval()
+m = HybridNet(cdata, width, cam, tof, "shuffled" in name); m.load_state_dict(torch.load(os.path.join(out_dir, f"{name}.pt"), map_location="cpu")); m.eval()
 on, lines = run(m, 160, 4242, True)
 m.disable_escape = True
 off, _ = run(m, 160, 4242, False)

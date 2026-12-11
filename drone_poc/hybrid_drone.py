@@ -303,7 +303,7 @@ class ConnectomeBranch(nn.Module):
     per-type gain/threshold, a global divisive inhibition, and a DN -> escape-command readout.
     """
 
-    def __init__(self, cdata, n_feat_per_side):
+    def __init__(self, cdata, n_feat_per_side, shuffle=False):
         super().__init__()
         types = list(cdata["type"]); sides = list(cdata["side"])
         n = len(types)
@@ -311,7 +311,10 @@ class ConnectomeBranch(nn.Module):
         tix = torch.tensor([self.utypes.index(t) for t in types])
         self.register_buffer("tix", tix)
         W = torch.zeros(n, n)
-        W[torch.tensor(cdata["post"]).long(), torch.tensor(cdata["pre"]).long()] = torch.tensor(cdata["w"] * cdata["sign"][cdata["pre"]])
+        post = np.array(cdata["post"])
+        if shuffle:   # control: same edges/weights/out-degree, targets randomly reassigned (destroys LPLC2/LC4->GF etc.)
+            post = np.random.default_rng(123).permutation(post)
+        W[torch.tensor(post).long(), torch.tensor(cdata["pre"]).long()] = torch.tensor(cdata["w"] * cdata["sign"][cdata["pre"]])
         W = W / (W.abs().sum(1, keepdim=True) + 1.0)       # normalise inputs per postsynaptic neuron
         self.register_buffer("W", W)
         vpn = torch.tensor([t in set(cdata["vpn_types"]) for t in types])
@@ -376,12 +379,12 @@ FEAT_PER_SIDE = 16 * 5
 
 
 class HybridNet(nn.Module):
-    def __init__(self, cdata, width=1.0, use_cam=True, use_tof=True):
+    def __init__(self, cdata, width=1.0, use_cam=True, use_tof=True, shuffle=False):
         super().__init__()
         self.use_cam, self.use_tof = use_cam, use_tof
         c1, c2, c3 = max(4, int(16 * width)), max(4, int(32 * width)), max(8, int(64 * width))
         hid = max(32, int(512 * width)); self.hid = hid
-        self.conn = ConnectomeBranch(cdata, FEAT_PER_SIDE)
+        self.conn = ConnectomeBranch(cdata, FEAT_PER_SIDE, shuffle)
         if use_cam:
             self.cam_enc = nn.Sequential(nn.Conv2d(2, c1, 5, 2, 2), nn.ReLU(), nn.Conv2d(c1, c2, 3, 2, 1), nn.ReLU(),
                                          nn.Conv2d(c2, c3, 3, 2, 1), nn.ReLU(), nn.Flatten(), nn.Linear(c3 * 16, int(256 * width) or 8), nn.ReLU())
@@ -560,13 +563,14 @@ def load_connectome(path=None):
     return dict(np.load(io.BytesIO(base64.b64decode(CONNECTOME_B64)), allow_pickle=False))
 
 
+KAGGLE_ARGS = None  # make_kaggle.py bakes CLI args here (script kernels take no arguments)
 CONNECTOME_B64 = ""  # filled in by make_kaggle.py for the self-contained Kaggle script
 
 
 def run_variant(name, cdata, device, cfg, ds_seed_base, log, expert_ds=None, deadline=None):
     width, use_cam, use_tof = cfg["width"], cfg.get("cam", True), cfg.get("tof", True)
     torch.manual_seed(0)
-    model = HybridNet(cdata, width, use_cam, use_tof).to(device)
+    model = HybridNet(cdata, width, use_cam, use_tof, cfg.get("shuffle", False)).to(device)
     info = dict(name=name, width=width, cam=use_cam, tof=use_tof, params=n_params(model))
     log(f"[{name}] params={info['params']:,}")
     ds = Dataset()
@@ -594,7 +598,7 @@ def main():
     ap.add_argument("--connectome", default="connectome_looming.npz")
     ap.add_argument("--variants", default="", help="comma list to restrict, e.g. w0.25_both,w0.25_tof_only")
     ap.add_argument("--steps", type=int, default=0); ap.add_argument("--n_env", type=int, default=0)
-    a = ap.parse_args()
+    a = ap.parse_args(KAGGLE_ARGS)
     os.makedirs(a.out, exist_ok=True)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     t_start = time.time(); deadline = t_start + a.budget_min * 60
@@ -616,7 +620,8 @@ def main():
         base = dict(n_env=192, n_eval=128, steps=500, betas=[1.0, 0.7, 0.4, 0.1])
         variants = [("w1.0_both", dict(base, width=1.0)), ("w0.5_both", dict(base, width=0.5)),
                     ("w0.25_both", dict(base, width=0.25)), ("w0.125_both", dict(base, width=0.125)),
-                    ("w0.25_tof_only", dict(base, width=0.25, cam=False)), ("w0.25_cam_only", dict(base, width=0.25, tof=False))]
+                    ("w0.25_tof_only", dict(base, width=0.25, cam=False)), ("w0.25_cam_only", dict(base, width=0.25, tof=False)),
+                    ("w0.25_shuffled", dict(base, width=0.25, shuffle=True))]
     if a.variants:
         keep = a.variants.split(","); variants = [v for v in variants if v[0] in keep]
     for _, c in variants:

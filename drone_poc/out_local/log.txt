@@ -2,3 +2,29 @@
 [     3s] expert eval: {'success': 1.0, 'collision': 0.0, 'timeout': 0.0}  (3.4s)
 [     9s] expert dataset 9,466 steps
 [     9s] [w0.25_both] params=287,408
+[    90s] [w0.25_both] round 0 train act=0.179 intent=0.579 situ=1.486 obst=0.885 wm=0.025 gate=0.474 esc=0.822
+[    97s] [w0.25_both] round 1 beta=0.7 collected 9,485 steps (driver success 0.97)
+[   181s] [w0.25_both] round 1 train act=0.129 intent=0.564 situ=0.942 obst=0.521 wm=0.021 gate=0.269 esc=0.509
+[   195s] [w0.25_both] round 2 beta=0.4 collected 9,304 steps (driver success 0.95)
+[   553s] [w0.25_both] round 2 train act=0.115 intent=0.438 situ=0.784 obst=0.541 wm=0.018 gate=0.245 esc=0.599
+[   553s] [w0.25_both] deadline hit, stopping DAgger at round 3
+[   565s] [w0.25_both] EVAL success=0.67 collision=0.33 timeout=0.00
+[   565s] [w0.125_both] params=180,980
+[   661s] [w0.125_both] round 0 train act=0.192 intent=0.651 situ=1.709 obst=0.925 wm=0.029 gate=0.528 esc=0.825
+[   666s] [w0.125_both] round 1 beta=0.7 collected 9,559 steps (driver success 0.96)
+[   728s] [w0.125_both] round 1 train act=0.177 intent=0.586 situ=1.358 obst=0.766 wm=0.026 gate=0.374 esc=0.747
+[   737s] [w0.125_both] round 2 beta=0.4 collected 10,709 steps (driver success 0.93)
+[   810s] [w0.125_both] round 2 train act=0.197 intent=0.529 situ=1.144 obst=0.755 wm=0.025 gate=0.351 esc=0.444
+[   818s] [w0.125_both] round 3 beta=0.1 collected 9,727 steps (driver success 0.76)
+[   882s] [w0.125_both] round 3 train act=0.214 intent=0.592 situ=1.105 obst=0.704 wm=0.024 gate=0.378 esc=0.586
+[   894s] [w0.125_both] EVAL success=0.59 collision=0.41 timeout=0.00
+[   894s] [w0.25_tof_only] params=261,100
+[   948s] [w0.25_tof_only] round 0 train act=0.172 intent=0.569 situ=1.449 obst=0.885 wm=0.024 gate=0.465 esc=0.828
+[   954s] [w0.25_tof_only] round 1 beta=0.7 collected 9,362 steps (driver success 0.94)
+[  1002s] [w0.25_tof_only] round 1 train act=0.152 intent=0.512 situ=1.184 obst=0.705 wm=0.020 gate=0.390 esc=0.854
+[  1009s] [w0.25_tof_only] round 2 beta=0.4 collected 10,471 steps (driver success 0.89)
+[  1059s] [w0.25_tof_only] round 2 train act=0.150 intent=0.459 situ=1.043 obst=0.808 wm=0.018 gate=0.300 esc=0.648
+[  1066s] [w0.25_tof_only] round 3 beta=0.1 collected 9,546 steps (driver success 0.75)
+[  1116s] [w0.25_tof_only] round 3 train act=0.141 intent=0.555 situ=1.030 obst=0.670 wm=0.016 gate=0.344 esc=0.698
+[  1128s] [w0.25_tof_only] EVAL success=0.70 collision=0.30 timeout=0.00
+[  1128s] done

@@ -1,0 +1,398 @@
+[
+ {
+  "name": "w1.0_both",
+  "trained": false,
+  "width": 1.0,
+  "cam": true,
+  "tof": true,
+  "trainable_params": 2286140,
+  "deploy_params": 2215420,
+  "connectome_fixed_edges": 9556,
+  "macs": {
+   "cnn": 794624,
+   "dense": 546550,
+   "gru": 1572864,
+   "connectome_dense": 2249868,
+   "connectome_sparse": 28668,
+   "conn_input": 67840
+  },
+  "macs_total_dense_connectome": 5231746,
+  "macs_total_sparse_connectome": 3010546,
+  "int8_weights_kb": 2163.5,
+  "onnx_fp32_kb": 12435,
+  "onnx_int8_kb": 6917,
+  "x86_1thread_ms": {
+   "fp32": 0.8398848333339023,
+   "int8": 0.6332395566672252
+  },
+  "activation_ram_kb": 49.8,
+  "board_estimates": [
+   {
+    "board": "STM32H743 (Cortex-M7 480MHz, 1MB RAM, 2MB flash), int8 CMSIS-NN",
+    "ms_range": [
+     12.0,
+     37.6
+    ],
+    "hz_worst": 26.6,
+    "fits_memory": false
+   },
+   {
+    "board": "ESP32-S3 (2x LX7 240MHz, 512KB SRAM + 8MB PSRAM), int8 ESP-NN",
+    "ms_range": [
+     10.0,
+     60.2
+    ],
+    "hz_worst": 16.6,
+    "fits_memory": true
+   },
+   {
+    "board": "Raspberry Pi Zero 2 W (4x A53 1GHz, 512MB), fp32/int8 CPU",
+    "ms_range": [
+     2.6,
+     10.5
+    ],
+    "hz_worst": 95.6,
+    "fits_memory": true
+   },
+   {
+    "board": "Radxa Zero 3W (4x A55 1.6GHz, 1-8GB; NPU ~1 TOPS unused here), CPU",
+    "ms_range": [
+     1.7,
+     5.2
+    ],
+    "hz_worst": 191.1,
+    "fits_memory": true
+   }
+  ]
+ },
+ {
+  "name": "w0.5_both",
+  "trained": false,
+  "width": 0.5,
+  "cam": true,
+  "tof": true,
+  "trainable_params": 694772,
+  "deploy_params": 624052,
+  "connectome_fixed_edges": 9556,
+  "macs": {
+   "cnn": 249856,
+   "dense": 154614,
+   "gru": 393216,
+   "connectome_dense": 2249868,
+   "connectome_sparse": 28668,
+   "conn_input": 67840
+  },
+  "macs_total_dense_connectome": 3115394,
+  "macs_total_sparse_connectome": 894194,
+  "int8_weights_kb": 609.4,
+  "onnx_fp32_kb": 6219,
+  "onnx_int8_kb": 5356,
+  "x86_1thread_ms": {
+   "fp32": 0.6006143866670755,
+   "int8": 0.5164753200006089
+  },
+  "activation_ram_kb": 32.8,
+  "board_estimates": [
+   {
+    "board": "STM32H743 (Cortex-M7 480MHz, 1MB RAM, 2MB flash), int8 CMSIS-NN",
+    "ms_range": [
+     3.6,
+     11.2
+    ],
+    "hz_worst": 89.5,
+    "fits_memory": true
+   },
+   {
+    "board": "ESP32-S3 (2x LX7 240MHz, 512KB SRAM + 8MB PSRAM), int8 ESP-NN",
+    "ms_range": [
+     3.0,
+     17.9
+    ],
+    "hz_worst": 55.9,
+    "fits_memory": true
+   },
+   {
+    "board": "Raspberry Pi Zero 2 W (4x A53 1GHz, 512MB), fp32/int8 CPU",
+    "ms_range": [
+     1.6,
+     6.2
+    ],
+    "hz_worst": 160.5,
+    "fits_memory": true
+   },
+   {
+    "board": "Radxa Zero 3W (4x A55 1.6GHz, 1-8GB; NPU ~1 TOPS unused here), CPU",
+    "ms_range": [
+     1.0,
+     3.1
+    ],
+    "hz_worst": 321.0,
+    "fits_memory": true
+   }
+  ]
+ },
+ {
+  "name": "w0.25_both",
+  "trained": true,
+  "width": 0.25,
+  "cam": true,
+  "tof": true,
+  "trainable_params": 287408,
+  "deploy_params": 216688,
+  "connectome_fixed_edges": 9556,
+  "macs": {
+   "cnn": 88064,
+   "dense": 47734,
+   "gru": 98304,
+   "connectome_dense": 2249868,
+   "connectome_sparse": 28668,
+   "conn_input": 67840
+  },
+  "macs_total_dense_connectome": 2551810,
+  "macs_total_sparse_connectome": 330610,
+  "int8_weights_kb": 211.6,
+  "onnx_fp32_kb": 4628,
+  "onnx_int8_kb": 4955,
+  "x86_1thread_ms": {
+   "fp32": 0.5208796366666016,
+   "int8": 0.4771455366668912
+  },
+  "activation_ram_kb": 24.3,
+  "board_estimates": [
+   {
+    "board": "STM32H743 (Cortex-M7 480MHz, 1MB RAM, 2MB flash), int8 CMSIS-NN",
+    "ms_range": [
+     1.3,
+     4.1
+    ],
+    "hz_worst": 242.0,
+    "fits_memory": true
+   },
+   {
+    "board": "ESP32-S3 (2x LX7 240MHz, 512KB SRAM + 8MB PSRAM), int8 ESP-NN",
+    "ms_range": [
+     1.1,
+     6.6
+    ],
+    "hz_worst": 151.2,
+    "fits_memory": true
+   },
+   {
+    "board": "Raspberry Pi Zero 2 W (4x A53 1GHz, 512MB), fp32/int8 CPU",
+    "ms_range": [
+     1.3,
+     5.1
+    ],
+    "hz_worst": 195.9,
+    "fits_memory": true
+   },
+   {
+    "board": "Radxa Zero 3W (4x A55 1.6GHz, 1-8GB; NPU ~1 TOPS unused here), CPU",
+    "ms_range": [
+     0.9,
+     2.6
+    ],
+    "hz_worst": 391.9,
+    "fits_memory": true
+   }
+  ]
+ },
+ {
+  "name": "w0.125_both",
+  "trained": true,
+  "width": 0.125,
+  "cam": true,
+  "tof": true,
+  "trainable_params": 180980,
+  "deploy_params": 110260,
+  "connectome_fixed_edges": 9556,
+  "macs": {
+   "cnn": 65024,
+   "dense": 16566,
+   "gru": 24576,
+   "connectome_dense": 2249868,
+   "connectome_sparse": 28668,
+   "conn_input": 67840
+  },
+  "macs_total_dense_connectome": 2423874,
+  "macs_total_sparse_connectome": 202674,
+  "int8_weights_kb": 107.7,
+  "onnx_fp32_kb": 4212,
+  "onnx_int8_kb": 4850,
+  "x86_1thread_ms": {
+   "fp32": 0.4993025466668163,
+   "int8": 0.46645375000025524
+  },
+  "activation_ram_kb": 24.0,
+  "board_estimates": [
+   {
+    "board": "STM32H743 (Cortex-M7 480MHz, 1MB RAM, 2MB flash), int8 CMSIS-NN",
+    "ms_range": [
+     0.8,
+     2.5
+    ],
+    "hz_worst": 394.7,
+    "fits_memory": true
+   },
+   {
+    "board": "ESP32-S3 (2x LX7 240MHz, 512KB SRAM + 8MB PSRAM), int8 ESP-NN",
+    "ms_range": [
+     0.7,
+     4.1
+    ],
+    "hz_worst": 246.7,
+    "fits_memory": true
+   },
+   {
+    "board": "Raspberry Pi Zero 2 W (4x A53 1GHz, 512MB), fp32/int8 CPU",
+    "ms_range": [
+     1.2,
+     4.8
+    ],
+    "hz_worst": 206.3,
+    "fits_memory": true
+   },
+   {
+    "board": "Radxa Zero 3W (4x A55 1.6GHz, 1-8GB; NPU ~1 TOPS unused here), CPU",
+    "ms_range": [
+     0.8,
+     2.4
+    ],
+    "hz_worst": 412.6,
+    "fits_memory": true
+   }
+  ]
+ },
+ {
+  "name": "w0.25_tof_only",
+  "trained": true,
+  "width": 0.25,
+  "cam": false,
+  "tof": true,
+  "trainable_params": 261100,
+  "deploy_params": 190380,
+  "connectome_fixed_edges": 9556,
+  "macs": {
+   "cnn": 0,
+   "dense": 23158,
+   "gru": 98304,
+   "connectome_dense": 2249868,
+   "connectome_sparse": 28668,
+   "conn_input": 67840
+  },
+  "macs_total_dense_connectome": 2439170,
+  "macs_total_sparse_connectome": 217970,
+  "int8_weights_kb": 185.9,
+  "onnx_fp32_kb": 4514,
+  "onnx_int8_kb": 4908,
+  "x86_1thread_ms": {
+   "fp32": 0.47439395000007306,
+   "int8": 0.3975357633332048
+  },
+  "activation_ram_kb": 8.3,
+  "board_estimates": [
+   {
+    "board": "STM32H743 (Cortex-M7 480MHz, 1MB RAM, 2MB flash), int8 CMSIS-NN",
+    "ms_range": [
+     0.9,
+     2.7
+    ],
+    "hz_worst": 367.0,
+    "fits_memory": true
+   },
+   {
+    "board": "ESP32-S3 (2x LX7 240MHz, 512KB SRAM + 8MB PSRAM), int8 ESP-NN",
+    "ms_range": [
+     0.7,
+     4.4
+    ],
+    "hz_worst": 229.4,
+    "fits_memory": true
+   },
+   {
+    "board": "Raspberry Pi Zero 2 W (4x A53 1GHz, 512MB), fp32/int8 CPU",
+    "ms_range": [
+     1.2,
+     4.9
+    ],
+    "hz_worst": 205.0,
+    "fits_memory": true
+   },
+   {
+    "board": "Radxa Zero 3W (4x A55 1.6GHz, 1-8GB; NPU ~1 TOPS unused here), CPU",
+    "ms_range": [
+     0.8,
+     2.4
+    ],
+    "hz_worst": 410.0,
+    "fits_memory": true
+   }
+  ]
+ },
+ {
+  "name": "w0.25_cam_only",
+  "trained": false,
+  "width": 0.25,
+  "cam": true,
+  "tof": false,
+  "trainable_params": 278128,
+  "deploy_params": 207408,
+  "connectome_fixed_edges": 9556,
+  "macs": {
+   "cnn": 88064,
+   "dense": 38518,
+   "gru": 98304,
+   "connectome_dense": 2249868,
+   "connectome_sparse": 28668,
+   "conn_input": 67840
+  },
+  "macs_total_dense_connectome": 2542594,
+  "macs_total_sparse_connectome": 321394,
+  "int8_weights_kb": 202.5,
+  "onnx_fp32_kb": 4586,
+  "onnx_int8_kb": 4936,
+  "x86_1thread_ms": {
+   "fp32": 0.5016643433327772,
+   "int8": 0.46094541666661826
+  },
+  "activation_ram_kb": 24.3,
+  "board_estimates": [
+   {
+    "board": "STM32H743 (Cortex-M7 480MHz, 1MB RAM, 2MB flash), int8 CMSIS-NN",
+    "ms_range": [
+     1.3,
+     4.0
+    ],
+    "hz_worst": 248.9,
+    "fits_memory": true
+   },
+   {
+    "board": "ESP32-S3 (2x LX7 240MHz, 512KB SRAM + 8MB PSRAM), int8 ESP-NN",
+    "ms_range": [
+     1.1,
+     6.4
+    ],
+    "hz_worst": 155.6,
+    "fits_memory": true
+   },
+   {
+    "board": "Raspberry Pi Zero 2 W (4x A53 1GHz, 512MB), fp32/int8 CPU",
+    "ms_range": [
+     1.3,
+     5.1
+    ],
+    "hz_worst": 196.6,
+    "fits_memory": true
+   },
+   {
+    "board": "Radxa Zero 3W (4x A55 1.6GHz, 1-8GB; NPU ~1 TOPS unused here), CPU",
+    "ms_range": [
+     0.8,
+     2.5
+    ],
+    "hz_worst": 393.3,
+    "fits_memory": true
+   }
+  ]
+ }
+]

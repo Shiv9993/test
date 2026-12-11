@@ -1,0 +1,50 @@
+{
+ "expert": {
+  "success": 1.0,
+  "collision": 0.0,
+  "timeout": 0.0
+ },
+ "variants": [
+  {
+   "name": "w0.25_shuffled",
+   "width": 0.25,
+   "cam": true,
+   "tof": true,
+   "params": 287408,
+   "success": 0.765625,
+   "collision": 0.234375,
+   "timeout": 0.0,
+   "train_s": 293.125118970871,
+   "trace": [
+    "t=  0.0s | sees: clear | nearest obstacle 0.8 m left (+160 deg) | escape-gate 0.30 (GF/DN peak 0.05) | intent: cruise to goal | cmd vx=+0.46 vy=+0.21 yaw=-0.01",
+    "t=  0.3s | sees: clear | nearest obstacle 1.3 m right (-42 deg) | escape-gate 0.07 (GF/DN peak 0.18) | intent: cruise to goal | cmd vx=+1.37 vy=+0.07 yaw=+0.43",
+    "t=  0.7s | sees: clear | nearest obstacle 1.4 m right (-32 deg) | escape-gate 0.05 (GF/DN peak 0.13) | intent: cruise to goal | cmd vx=+1.39 vy=+0.09 yaw=+0.46",
+    "t=  1.0s | sees: obstacle right | nearest obstacle 0.8 m right (-51 deg) | escape-gate 0.04 (GF/DN peak 0.09) | intent: cruise to goal | cmd vx=+1.55 vy=+0.01 yaw=+0.02",
+    "t=  1.3s | sees: obstacle right | nearest obstacle 0.7 m right (-66 deg) | escape-gate 0.06 (GF/DN peak 0.10) | intent: cruise to goal | cmd vx=+1.40 vy=-0.02 yaw=-0.19",
+    "t=  1.7s | sees: obstacle right | nearest obstacle 0.6 m right (-105 deg) | escape-gate 0.05 (GF/DN peak 0.24) | intent: cruise to goal | cmd vx=+1.43 vy=-0.02 yaw=-0.03",
+    "t=  2.0s | sees: goal in view | nearest obstacle 1.2 m right (-128 deg) | escape-gate 0.04 (GF/DN peak 0.23) | intent: cruise to goal | cmd vx=+1.52 vy=+0.07 yaw=+0.07",
+    "t=  2.3s | sees: goal in view | nearest obstacle 1.5 m right (-130 deg) | escape-gate 0.05 (GF/DN peak 0.27) | intent: cruise to goal | cmd vx=+1.50 vy=+0.08 yaw=+0.02",
+    "t=  2.7s | sees: goal in view | nearest obstacle 1.7 m right (-129 deg) | escape-gate 0.05 (GF/DN peak 0.36) | intent: cruise to goal | cmd vx=+1.49 vy=+0.06 yaw=+0.01",
+    "t=  3.0s | sees: goal in view | nearest obstacle 1.8 m right (-125 deg) | escape-gate 0.05 (GF/DN peak 0.45) | intent: cruise to goal | cmd vx=+1.51 vy=+0.06 yaw=+0.01",
+    "t=  3.3s | sees: clear | nearest obstacle 1.9 m right (-86 deg) | escape-gate 0.07 (GF/DN peak 0.32) | intent: cruise to goal | cmd vx=+1.44 vy=+0.07 yaw=+0.02",
+    "t=  3.7s | sees: goal in view | nearest obstacle 1.9 m right (-71 deg) | escape-gate 0.05 (GF/DN peak 0.41) | intent: cruise to goal | cmd vx=+1.48 vy=+0.07 yaw=+0.08",
+    "t=  4.0s | sees: clear | nearest obstacle 1.8 m right (-47 deg) | escape-gate 0.05 (GF/DN peak 0.71) | intent: cruise to goal | cmd vx=+1.54 vy=+0.04 yaw=+0.04",
+    "t=  4.3s | sees: clear | nearest obstacle 1.5 m ahead (+3 deg) | escape-gate 0.06 (GF/DN peak 0.53) | intent: cruise to goal | cmd vx=+1.35 vy=+0.10 yaw=+0.32",
+    "t=  4.7s | sees: clear | nearest obstacle 1.1 m ahead (+0 deg) | escape-gate 0.08 (GF/DN peak 0.38) | intent: detour left | cmd vx=+0.94 vy=+0.15 yaw=+1.00",
+    "t=  5.0s | sees: obstacle right | nearest obstacle 0.6 m right (-43 deg) | escape-gate 0.06 (GF/DN peak 0.13) | intent: cruise to goal | cmd vx=+1.37 vy=-0.04 yaw=-0.14",
+    "t=  5.3s | sees: obstacle right | nearest obstacle 0.3 m right (-123 deg) | escape-gate 0.09 (GF/DN peak 0.97) | intent: cruise to goal | cmd vx=+1.32 vy=-0.13 yaw=-0.32",
+    "t=  5.7s | sees: goal in view | nearest obstacle 0.5 m right (-178 deg) | escape-gate 0.05 (GF/DN peak 0.57) | intent: cruise to goal | cmd vx=+1.46 vy=-0.01 yaw=-0.12",
+    "t=  6.0s | sees: goal in view | nearest obstacle 1.1 m right (-178 deg) | escape-gate 0.06 (GF/DN peak 0.71) | intent: cruise to goal | cmd vx=+1.19 vy=-0.11 yaw=-0.27",
+    "t=  6.3s | sees: goal in view | nearest obstacle 1.4 m right (-173 deg) | escape-gate 0.07 (GF/DN peak 0.66) | intent: cruise to goal | cmd vx=+1.10 vy=-0.14 yaw=-0.26",
+    "t=  6.7s | sees: goal in view | nearest obstacle 1.7 m left (+179 deg) | escape-gate 0.07 (GF/DN peak 0.62) | intent: cruise to goal | cmd vx=+1.09 vy=-0.07 yaw=-0.16",
+    "t=  7.0s | sees: goal in view | nearest obstacle 1.8 m left (+175 deg) | escape-gate 0.07 (GF/DN peak 0.51) | intent: cruise to goal | cmd vx=+1.02 vy=-0.01 yaw=-0.11",
+    "t=  7.3s | sees: goal in view | nearest obstacle 1.9 m right (-178 deg) | escape-gate 0.08 (GF/DN peak 0.36) | intent: cruise to goal | cmd vx=+0.96 vy=-0.01 yaw=-0.08",
+    "t=  7.7s | sees: goal in view | nearest obstacle 2.0 m right (-162 deg) | escape-gate 0.10 (GF/DN peak 0.14) | intent: cruise to goal | cmd vx=+0.89 vy=+0.07 yaw=-0.01",
+    "t=  8.0s | sees: goal in view | nearest obstacle 2.0 m right (-137 deg) | escape-gate 0.11 (GF/DN peak 0.10) | intent: cruise to goal | cmd vx=+0.85 vy=+0.07 yaw=+0.03",
+    "t=  8.3s | sees: goal in view, goal near | nearest obstacle 1.9 m right (-135 deg) | escape-gate 0.09 (GF/DN peak 0.20) | intent: arrive / slow | cmd vx=+0.58 vy=-0.03 yaw=+0.02",
+    "t=  8.7s | sees: goal in view, goal near | nearest obstacle 1.8 m right (-124 deg) | escape-gate 0.10 (GF/DN peak 0.13) | intent: arrive / slow | cmd vx=+0.46 vy=+0.04 yaw=+0.05",
+    "t=  9.0s | sees: goal in view, goal near | nearest obstacle 1.8 m right (-119 deg) | escape-gate 0.12 (GF/DN peak 0.13) | intent: arrive / slow | cmd vx=+0.43 vy=+0.06 yaw=+0.07"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+[     0s] device=cpu connectome neurons=866 edges=9556
+[     3s] expert eval: {'success': 1.0, 'collision': 0.0, 'timeout': 0.0}  (2.7s)
+[     7s] expert dataset 9,466 steps
+[     7s] [w0.25_shuffled] params=287,408
+[    67s] [w0.25_shuffled] round 0 train act=0.178 intent=0.573 situ=1.485 obst=0.918 wm=0.025 gate=0.484 esc=0.890
+[    72s] [w0.25_shuffled] round 1 beta=0.7 collected 9,517 steps (driver success 0.97)
+[   136s] [w0.25_shuffled] round 1 train act=0.135 intent=0.558 situ=0.950 obst=0.521 wm=0.021 gate=0.340 esc=0.746
+[   141s] [w0.25_shuffled] round 2 beta=0.4 collected 9,345 steps (driver success 0.93)
+[   205s] [w0.25_shuffled] round 2 train act=0.115 intent=0.435 situ=0.769 obst=0.548 wm=0.017 gate=0.293 esc=0.636
+[   219s] [w0.25_shuffled] round 3 beta=0.1 collected 10,712 steps (driver success 0.79)
+[   292s] [w0.25_shuffled] round 3 train act=0.185 intent=0.529 situ=0.732 obst=0.506 wm=0.015 gate=0.491 esc=0.810
+[   300s] [w0.25_shuffled] EVAL success=0.77 collision=0.23 timeout=0.00
+[   300s] done
