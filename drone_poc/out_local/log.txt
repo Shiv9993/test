@@ -1,0 +1,4 @@
+[     0s] device=cpu connectome neurons=866 edges=9556
+[     3s] expert eval: {'success': 1.0, 'collision': 0.0, 'timeout': 0.0}  (3.0s)
+[     8s] expert dataset 9,466 steps
+[     8s] [w0.25_both] params=287,408
